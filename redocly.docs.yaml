@@ -1,0 +1,13 @@
+# build-docs 専用の設定。redocly.yaml を継承し、decorator だけを足す。
+# decorator は bundle にも掛かるため、ルートの redocly.yaml では有効にしない。
+# extends では telemetry と openapi が継承されないので、ここにも書く。
+# openapi は docs の描画でしか使わないので、こちらにだけ置く。
+telemetry: off
+extends:
+  - ./redocly.yaml
+
+openapi:
+  schemaDefinitionsTagName: Schemas
+
+decorators:
+  ansanloms/mermaid-svg: on
