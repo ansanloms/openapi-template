@@ -16,8 +16,8 @@
     "fix:oxfmt": "oxfmt",
     "fix:textlint": "textlint . --fix --ignore-path ./.gitignore",
     "build": "run-s build:bundle build:docs",
-    "build:bundle": "redocly bundle ./api.yaml --config ./redocly.yaml --ext yaml --output ./dist/api.yaml",
-    "build:docs": "redocly build-docs ./api.yaml --config ./redocly.docs.yaml --inlineBundle --output ./dist/index.html",
+    "build:bundle": "redocly bundle ./api.yaml --config ./redocly.yaml --ext yaml --skip-decorator ansanloms/mermaid-svg --output ./dist/api.yaml",
+    "build:docs": "redocly build-docs ./api.yaml --config ./redocly.yaml --inlineBundle --output ./dist/index.html",
     "sort": "node ./bin/sort.ts",
     "start": "vite preview --port 4000",
     "dev": "vite"

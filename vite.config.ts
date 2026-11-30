@@ -16,7 +16,6 @@ const run = promisify(execFile);
 const watchTargets = [
   "api.yaml",
   "redocly.yaml",
-  "redocly.docs.yaml",
   "README.md",
   "paths",
   "components",
@@ -71,7 +70,7 @@ function redoc(): Plugin {
           "build-docs",
           path.join(repoRoot, "api.yaml"),
           "--config",
-          path.join(repoRoot, "redocly.docs.yaml"),
+          path.join(repoRoot, "redocly.yaml"),
           "--inlineBundle",
           "--output",
           output,

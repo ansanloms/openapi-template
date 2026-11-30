@@ -5,6 +5,8 @@ extends:
 apis:
   example:
     root: ./api.yaml
+openapi:
+  schemaDefinitionsTagName: Schemas
 plugins:
   - "@ansanloms/redocly-plugins"
 rules:
@@ -27,3 +29,6 @@ rules:
   ansanloms/schema-file-naming: error
 preprocessors:
   ansanloms/inline-examples: on
+# decorator は bundle にも掛かるため、build:bundle では --skip-decorator で外す。
+decorators:
+  ansanloms/mermaid-svg: on
