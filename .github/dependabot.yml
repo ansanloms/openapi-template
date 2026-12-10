@@ -2,6 +2,7 @@ version: 2
 updates:
   # npm では Dependabot が .npmrc の min-release-age を cooldown の下限として適用する。
   # 参照: https://github.com/dependabot/dependabot-core/pull/15132
+  # それでも cooldown を明示するのは zizmor の dependabot-cooldown を通すため。値は min-release-age と同じに保つ。
   - package-ecosystem: "npm"
     directory: "/"
     schedule:
