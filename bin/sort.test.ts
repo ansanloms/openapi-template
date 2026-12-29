@@ -5,6 +5,7 @@ import { tmpdir } from "node:os";
 import * as path from "node:path";
 import { test } from "node:test";
 import * as yaml from "yaml";
+import { schemaOrder } from "./schema-order.ts";
 
 const script = path.join(import.meta.dirname, "sort.ts");
 
@@ -28,6 +29,12 @@ const runSort = (doc: unknown, times = 1) => {
 const sortOnce = (doc: unknown) => yaml.parse(runSort(doc)[0]);
 
 const empty = () => ({ type: "object" });
+
+test("接頭辞が 10 個でも群の番号順に並び、同じ群の中では名前順に並ぶ", () => {
+  const compare = schemaOrder(["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"]);
+  const names = ["JFoo", "BFoo", "Plain", "AFoo", "BBar"];
+  assert.deepEqual(names.sort(compare), ["Plain", "AFoo", "BBar", "BFoo", "JFoo"]);
+});
 
 test("paths のキーが既定順に並ぶ", () => {
   const result = sortOnce({
